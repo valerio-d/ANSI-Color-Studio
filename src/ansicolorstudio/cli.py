@@ -1,6 +1,6 @@
 import argparse
 
-from .colors import colorize, hex_to_rgb
+from .colors import colorize, hex_to_rgb, named_to_hex
 from .detect import detect, normalize_mode
 from .styles import style
 
