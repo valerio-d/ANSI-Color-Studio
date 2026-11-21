@@ -1,4 +1,5 @@
-from .colors import hex_to_rgb, colorize
+import re
+from .colors import hex_to_rgb, named_to_hex, colorize
 from .detect import detect, normalize_mode
 
 ESC = '\x1b'
@@ -11,7 +12,17 @@ UNDERLINE = f'{ESC}[4m'
 REVERSE = f'{ESC}[7m'
 STRIKETHROUGH = f'{ESC}[9m'
 
+hex_code_pattern = r'^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$'
+
 def style(text:str, foreground: str = None, background: str = None, flags: tuple | list = None, mode = "auto", raw : bool = False):
+  if foreground:
+    if not bool(re.fullmatch(hex_code_pattern, foreground)):
+      foreground = named_to_hex(foreground)
+
+  if background:
+    if not re.fullmatch(hex_code_pattern, background):
+        background = named_to_hex(background)
+
   mode = normalize_mode(mode)
 
   if mode == "auto":
