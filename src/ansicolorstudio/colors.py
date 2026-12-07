@@ -175,6 +175,7 @@ RESET = '\033[0m'
 
 
 def hex_to_rgb(hexCode: str) -> set[int]:
+    '''Converts a hex code (string) into an rgb values (set of integers). E.g., #ff8800 -> 255, 136, 0'''
     if not isinstance(hexCode, str):
         raise TypeError("invalid hex code, hex code must be a string.")
 
@@ -206,6 +207,7 @@ def hex_to_rgb(hexCode: str) -> set[int]:
 
 
 def rgb_to_hex(red : int, green : int, blue : int) -> str:
+    '''takes 3 integer values (red, green, and blue) and returns a hexcode. E.g., 255, 136, 0 -> #ff8800'''
     if not (0 <= red <= 255 and 0 <= green <= 255 and 0 <= blue <= 255):
         raise ValueError("Invalid rgb inputted, ensure all values are greater than 0 and not greater than 255")
 
@@ -213,6 +215,7 @@ def rgb_to_hex(red : int, green : int, blue : int) -> str:
 
 
 def rgb_to_256(red : int, green : int, blue : int) -> int:
+    '''converts 3 rgb integer values (red, green, and blue) into an ANSI 256-color terminal code (16-255). E.g., 80, 120, 190 -> 104'''
     if not (0 <= red <= 255 and 0 <= green <= 255 and 0 <= blue <= 255):
             raise ValueError("Invalid rgb inputted, ensure all values are greater than 0 and not greater than 255")
     
@@ -237,6 +240,7 @@ def rgb_to_256(red : int, green : int, blue : int) -> int:
 
 
 def rgb_to_16(red : int, green : int, blue : int, textOutput = False) -> int:
+    '''converts 3 rgb integer values (red, green, and blue) into an ANSI 16-color terminal code (16-255). E.g., 80, 120, 190 -> 12'''
     closestcode = None
     smallestDistance = float("inf")
 
@@ -256,6 +260,7 @@ def rgb_to_16(red : int, green : int, blue : int, textOutput = False) -> int:
         return colorCode
 
 def named_to_hex(color: str) -> str:
+    '''parses standard css named colors (str) into hex codes (str). E.g., "lime" -> #00ff00'''
     if not isinstance(color, str):
         raise TypeError("Named color must be a string.")
 
@@ -268,6 +273,7 @@ def named_to_hex(color: str) -> str:
     
 
 def colorize(red : int, green : int, blue : int, mode = "truecolor", target="foreground") -> str:
+    '''takes standard rgb integer values (red, green, and blue) and applies the color to the inputted text, adapting to parameters like mode (rgb, 256, or 16) and target (either foreground or background color). Returns the corresponding ANSI escape sequence (str)'''
     if not (isinstance(red, int) and isinstance(green, int) and isinstance(blue, int)):
         raise TypeError("Incorrect data type inputted. RGB values must be integers.")
 
