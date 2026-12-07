@@ -174,7 +174,7 @@ ESC = '\x1b'
 RESET = '\033[0m'
 
 
-def hex_to_rgb(hexCode: str):
+def hex_to_rgb(hexCode: str) -> set[int]:
     if not isinstance(hexCode, str):
         raise TypeError("invalid hex code, hex code must be a string.")
 
@@ -205,14 +205,14 @@ def hex_to_rgb(hexCode: str):
     raise ValueError('Inputted hex code is incorrect. Please input a valid hex code.')
 
 
-def rgb_to_hex(red : int, green : int, blue : int):
+def rgb_to_hex(red : int, green : int, blue : int) -> str:
     if not (0 <= red <= 255 and 0 <= green <= 255 and 0 <= blue <= 255):
         raise ValueError("Invalid rgb inputted, ensure all values are greater than 0 and not greater than 255")
 
     return f"#{red:02x}{green:02x}{blue:02x}" #x converts the integer to base 16. 02 keeps the values single-digit.
 
 
-def rgb_to_256(red : int, green : int, blue : int):
+def rgb_to_256(red : int, green : int, blue : int) -> int:
     if not (0 <= red <= 255 and 0 <= green <= 255 and 0 <= blue <= 255):
             raise ValueError("Invalid rgb inputted, ensure all values are greater than 0 and not greater than 255")
     
@@ -236,7 +236,7 @@ def rgb_to_256(red : int, green : int, blue : int):
     return colorCode
 
 
-def rgb_to_16(red : int, green : int, blue : int, textOutput = False):
+def rgb_to_16(red : int, green : int, blue : int, textOutput = False) -> int:
     closestcode = None
     smallestDistance = float("inf")
 
@@ -255,7 +255,7 @@ def rgb_to_16(red : int, green : int, blue : int, textOutput = False):
     else:
         return colorCode
 
-def named_to_hex(color: str):
+def named_to_hex(color: str) -> str:
     if not isinstance(color, str):
         raise TypeError("Named color must be a string.")
 
@@ -267,7 +267,7 @@ def named_to_hex(color: str):
         raise ValueError("Unknown named color. Use one of the 16 named colors or a hex code.")
     
 
-def colorize(red : int, green : int, blue : int, mode = "truecolor", target="foreground"):
+def colorize(red : int, green : int, blue : int, mode = "truecolor", target="foreground") -> str:
     if not (isinstance(red, int) and isinstance(green, int) and isinstance(blue, int)):
         raise TypeError("Incorrect data type inputted. RGB values must be integers.")
 
