@@ -3,7 +3,7 @@ import os
 
 validModes = ("auto", "truecolor", "256", "16", "none")
 
-def normalize_mode(mode:str):
+def normalize_mode(mode:str) -> str:
     if not isinstance(mode, str):
         raise TypeError("Incorrect data type inputted. Mode must be a string.")
 
@@ -16,7 +16,7 @@ def normalize_mode(mode:str):
         raise ValueError("Mode must be 'auto', 'truecolor', '256', '16', or 'none'.")
     return mode
 
-def detect():
+def detect() -> str:
     if "NO_COLOR" in os.environ: #no color (no-color.org)
         return "none"
 
