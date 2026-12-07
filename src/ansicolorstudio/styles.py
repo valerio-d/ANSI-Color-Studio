@@ -14,7 +14,7 @@ STRIKETHROUGH = f'{ESC}[9m'
 
 hex_code_pattern = r'^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$'
 
-def style(text:str, foreground: str = None, background: str = None, flags: tuple | list = None, mode = "auto", raw : bool = False):
+def style(text:str, foreground: str = None, background: str = None, flags: tuple | list = None, mode = "auto", raw : bool = False) -> style_builder | str:
   if foreground:
     if not bool(re.fullmatch(hex_code_pattern, foreground)):
       foreground = named_to_hex(foreground)
@@ -34,7 +34,7 @@ def style(text:str, foreground: str = None, background: str = None, flags: tuple
   return style_builder(text, foreground = foreground, background = background, flags = flags, mode = mode, raw = raw)
 
 
-def style_builder(text: str, foreground: str = None, background: str = None, flags: tuple | list = None, mode = "truecolor", raw : bool = False):
+def style_builder(text: str, foreground: str = None, background: str = None, flags: tuple | list = None, mode = "truecolor", raw : bool = False) -> str:
   if mode == "none":
     return text
 
