@@ -4,6 +4,7 @@ import os
 validModes = ("auto", "truecolor", "256", "16", "none")
 
 def normalize_mode(mode:str) -> str:
+    '''This function validates the user input, ensuring that the inputted mode is correct, notifying the user.'''
     if not isinstance(mode, str):
         raise TypeError("Incorrect data type inputted. Mode must be a string.")
 
@@ -17,6 +18,7 @@ def normalize_mode(mode:str) -> str:
     return mode
 
 def detect() -> str:
+    '''This function automatically selects the correct coloring mode based on the user's terminal and stored environmental settings. E.g., "NO_COLOR" will make the program return normal text.'''
     if "NO_COLOR" in os.environ: #no color (no-color.org)
         return "none"
 
