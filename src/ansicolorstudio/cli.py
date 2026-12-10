@@ -5,7 +5,8 @@ from .detect import detect, normalize_mode
 from .styles import style
 
 
-def flagsBuilder(args):
+def flagsBuilder(args) -> list:
+    '''This function creates a list of flags based on the user's arguments.'''
     flag_map = {
         "bold": "bold",
         "italic": "italic",
@@ -29,7 +30,8 @@ def flagsBuilder(args):
     return flags
 
 
-def build_parser():
+def build_parser() -> argparse.ArgumentParser:
+    '''This function creates the parser to allow the user to input arguments such as the text color, styling flags, and the raw text parameter.'''
     parser = argparse.ArgumentParser(description = "ANSIColorStudio - terminal text styling and color conversion")
     parser.add_argument("text", nargs = "+", help = "text to style")#nargs = "+" ensures that at least one argument is accepted and returned as a list
 
