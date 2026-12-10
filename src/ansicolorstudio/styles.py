@@ -15,6 +15,7 @@ STRIKETHROUGH = f'{ESC}[9m'
 hex_code_pattern = r'^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$'
 
 def style(text:str, foreground: str = None, background: str = None, flags: tuple | list = None, mode = "auto", raw : bool = False) -> style_builder | str:
+  '''This function validates the user's input (foreground, background, and mode) and calls style_builder() with the correct parameters.'''
   if foreground:
     if not bool(re.fullmatch(hex_code_pattern, foreground)):
       foreground = named_to_hex(foreground)
@@ -35,6 +36,7 @@ def style(text:str, foreground: str = None, background: str = None, flags: tuple
 
 
 def style_builder(text: str, foreground: str = None, background: str = None, flags: tuple | list = None, mode = "truecolor", raw : bool = False) -> str:
+  '''This function styles the inputted text based on the user's input, calling colorize() to apply colors to foreground and/or background, and matching the correct escape sequence for every inputted flag. It then returns the styled text.'''
   if mode == "none":
     return text
 
