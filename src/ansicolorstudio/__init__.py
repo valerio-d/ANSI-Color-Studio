@@ -1,5 +1,5 @@
 """
-ANSIColorStudio - an opensource library with mutliple tools for Terminal Text styling and Color Conversion
+ANSIColorStudio - a dependency-free opensource library with mutliple tools for Terminal Text styling and Color Conversion
 """
 
 from .styles import style
