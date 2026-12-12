@@ -3,7 +3,7 @@ requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ansi-color-studio"
+name = "ansicolorstudio"
 version = "0.1.0"
 description = "A dependency-free library and command-line tool for terminal text styling and color conversion."
 readme = "README.md"
@@ -27,7 +27,7 @@ Repository = "https://github.com/valerio-d/ANSI-Color-Studio"
 Issues = "https://github.com/valerio-d/ANSI-Color-Studio/issues"
 
 [project.scripts]
-ansi-color-studio = "ansicolorstudio.cli:main"
+ansicolorstudio = "ansicolorstudio.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
