@@ -1,7 +1,15 @@
+#MacOS .DS_Store
 .DS_Store
 
+#Test Envs
 tests/scratch.py
+
+#VS Code Cache
 .vscode
+
+#Fonts
+assets/BRLNSB.TTF
+assets/BRLNSR.TTF
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
