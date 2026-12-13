@@ -1,6 +1,6 @@
 <h1 align="center">
-  <img src="assets/ANSI%20Colour%20Studio%20Logo.svg" alt="ANSI Color Studio logo" width="92" align="middle" style= "margin-right: 20"%>
-  <img src="assets/ANSIColorStudioTitle.svg" alt="ANSI Color Studio" width="368" align="middle">
+  <img src="assets/ANSI%20Colour%20Studio%20Logo.svg" alt="ANSI Color Studio logo" width="92" align="middle" style= "margin-right: 30"%>
+  <img src="assets/ANSIColorStudioTitle.svg" alt="ANSI Color Studio" width="385" align="middle">
 </h1>
 
 <p align="center">
@@ -26,7 +26,7 @@ Add color and text styles to terminal output from Python or the command line. AN
 
 ## Try it
 
-Install the project, then style a line of terminal text:
+Install the <span><a href="https://pypi.org/project/ansicolorstudio/0.1.0/">project</a></span>, then style a line of terminal text:
 
 ```console
 python -m ansicolorstudio "Hello, terminal!" --foreground "#58a6ff" --bold
