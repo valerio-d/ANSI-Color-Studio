@@ -1,5 +1,6 @@
 /* ==== FONT SETUP ==== */
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 
 .merriweather {
   font-family: "Merriweather", serif;
@@ -10,9 +11,30 @@
     "wdth" 100;
 }
 
+.open-sans {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
 @font-face {
   font-family: "Berlin Sans";
   src: url("../assets/BRLNSR.TTF") format("truetype");
+}
+
+:root {
+    --burgundy: #3B1319;
+    --accent: #83323a;
+    --cream: #EFE7CA;
+    --creamVariation: #beb9a6;
+    --navy: #1F2A44;
+    --dark: #21242A;
+    --darker: #161110;
+
+    --background: #08090D;
 }
 
 
@@ -21,17 +43,69 @@ html {
     overflow-y: auto;
     scroll-timeline-name: --page;
     scroll-timeline-axis: block;
+    scroll-behavior: smooth;
+
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0;
 }
 
 body {
-    color: #efe7ca;
-    font-family: "Berlin Sans", sans-serif;
-    background-color: #efe7ca;
     height: 1500px;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-color: var(--background);
+
+    background-image:
+
+        /* Burgundy ambient glow: bottom-left */
+        radial-gradient(
+            ellipse 85% 115% at -5% 100%,
+            rgba(83, 24, 37, 0.90) 0%,
+            rgba(59, 19, 25, 0.52) 35%,
+            transparent 78%
+        ),
+
+        /* Navy ambient glow: right side */
+        radial-gradient(
+            ellipse 70% 85% at 110% 100%,
+            rgba(31, 42, 68, 0.48) 0%,
+            rgba(31, 42, 68, 0.22) 50%,
+            transparent 82%
+        ),
+
+        /* Main dark gradient */
+        linear-gradient(
+            110deg,
+            #100B10 0%,
+            #07070C 48%,
+            #0B101A 100%
+        );
+
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+
+    color: var(--creamVariation);
+    font-family: "Open Sans", sans-serif;
+    font-weight: 500;
 }
 
+/*
+video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}*/
+
 h1, h3{
-    color: #efe7ca;
+    color: var(--cream);
     font-family: "Merriweather", serif;
 }
 
@@ -45,17 +119,24 @@ h3 {
     padding-bottom: 2.5%;
 }
 
+p {
+    color: var(--creamVariation);
+    font-style: italic;
+}
 
-/* === HEADER AND ANIMATION === */
+
+/* ==== HEADER AND ANIMATION ==== */
 .header {
-    position: sticky;
+    position: fixed;
     top: 0;
+    right: 0;
+    left: 0;
     z-index: 2;
     display: grid;
     align-content: center;
-    margin-top: -50px;
     background-color: #220b0e;
     height: 23rem;
+    min-width: 100%;
     overflow: hidden;
 
     animation: collapseHeader linear both;
@@ -64,9 +145,19 @@ h3 {
 }
 
 .header h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
     animation: compactTitle linear both;
     animation-timeline: --page;
     animation-range: 0px 250px;
+}
+
+.header h1 svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
 }
 
 .header h3 {
@@ -74,6 +165,8 @@ h3 {
     animation-timeline: --page;
     animation-range: 0px 250px;
 }
+
+/* == HEADER ANIMATIONS == */
 
 @keyframes collapseHeader {
     to {
@@ -96,6 +189,320 @@ h3 {
         margin: 0;
     }
 }
+
+/* ==== MAIN CONTAINER ==== */
+
+.main {
+    position: fixed;
+    top: 23rem;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    margin-left: 5%;
+    margin-right: 5%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1.15fr 1fr;
+    gap: 8px;
+
+    animation: followHeader linear both;
+    animation-timeline: --page;
+    animation-range: 0px 250px;
+}
+
+@keyframes followHeader {
+    to {
+        top: 8rem;
+    }
+}
+
+/* ==== LEFT PANEL ==== */
+.leftPanel {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 6px;
+    overflow-y: hidden;
+
+    overflow-x: hidden;
+
+    background: none;
+}
+
+.colorSelectionText h3, .targetModeText h3, .textFormattingText h3, .colorSelectionText p, .targetModeText p, .textFormattingText p {
+    margin: 0;
+}
+
+.colorSelection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.15fr) minmax(0, 1.5fr);
+    grid-template-rows: auto repeat(2, minmax(0, 1fr));
+    gap: 6px;
+
+    margin-top: 5%;
+}
+
+.colorSelectionText {
+    grid-column: 1 / -1;
+}
+
+.colorSelectionText p{
+    margin-top: -15px;
+}
+
+#colorPicker {
+    grid-column: span 2 / span 2;
+    grid-row: 2 / span 2;
+
+    width: 50%;
+    height: 150px;
+
+    border-radius: 15px;
+    border: none;
+    outline: none;
+}
+
+#verticalPicker {
+    grid-row: 2 / span 2;
+    grid-column-start: 3;
+}
+
+.hexInput {
+    grid-column-start: 4;
+    grid-row-start: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.hexInput h4, .rgbInput h4 {
+    margin: 0;
+}
+
+.hexInput input, .rgbInput input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+
+.rgbInput {
+    grid-column-start: 4;
+    grid-row-start: 3;
+    display: grid;
+    grid-template-columns: auto repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.targetMode {
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: 6px;
+
+    margin-top: 5%;
+}
+
+.targetModeText p{
+    margin-top: -15px;
+}
+
+.radioButtons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr);
+    align-items: center;
+    gap: 8px;
+
+    padding-top: 1%;
+}
+
+
+.radioOption{
+    appearance: none;
+    -webkit-appearance: none;
+    
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 13px;
+
+    background-color: var(--dark);
+    border: 1px solid var(--navy);
+    border-radius: 10px;
+
+    color: var(--cream);
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+
+    accent-color: var(--accent);
+}
+
+.radioOption input{
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+
+    background-color: var(--dark);
+
+    cursor: pointer;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.radioOption:has(input:checked){
+    background-color: var(--cream);
+    border-color: var(--creamVariation);
+    color: var(--navy);
+}
+
+.radioOption input:checked{
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.radioButtons::before {
+    grid-column: 2;
+    grid-row: 1;
+    width: 1px;
+    height: 2rem;
+    background: currentColor;
+    content: "";
+}
+
+.targetRadioButtons,
+.modeRadioButtons {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.targetRadioButtons {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.modeRadioButtons {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.textFormatting {
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: 6px;
+
+    margin-top: 5%;
+}
+
+.textFormattingText p{
+    margin-top: -15px;
+}
+
+.styleSelectors {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    accent-color: var(--accent);
+}
+
+.checkboxOption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    background-color: var(--dark);
+    border: 1px solid var(--navy);
+    border-radius: 10px;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+
+}
+
+/*.checkboxOption:has(input:checked) {
+    border-color: var(--creamVariation);
+}*/
+
+.checkboxOption input {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 16px;
+    height: 16px;
+
+    border: 1px solid #888888;
+    border-radius: 4px;
+
+    background-color: var(--dark);
+
+    cursor: pointer;
+    margin: 0;
+    flex-shrink: 0;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.checkboxOption input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+
+    /* Creates a tick using an inset-style approach */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}       
+
+.checkboxOption:has(input:focus-visible) {
+    outline: 1px solid var(--accent);
+}
+
+
+
+
+/* ==== LIVE TEXT PREVIEW (right) ==== */
+.livePreview {
+    grid-column: 2;
+    grid-row: 1;
+
+    background: none;
+    
+}
+
+
+/* ==== OUTPUT TAB (right) ==== */
+.outputTab {
+    grid-column: 2;
+    grid-row: 2;
+
+    background: none;
+}
+
 
 
 /* === BUTTONS AND ANIMATIONS === */
@@ -130,8 +537,9 @@ h3 {
     flex: 0 0 auto;
 }
 
+/*
 button {
-    font-family: "Berlin Sans", sans-serif;
+    font-family: 'Merriweather', serif;
     font-size: 150%;
     color: #efe7ca;
 
@@ -150,7 +558,7 @@ button {
 
 
 
-    /* Squircle mask */
+    /* Squircle mask 
     --squircle-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27white%27%20d%3D%27M50.0%200.0L61.1%200.0L65.7%200.1L69.2%200.3L72.1%200.5L74.6%200.8L76.9%201.1L79.0%201.5L80.9%201.9L82.7%202.5L84.3%203.0L85.9%203.7L87.3%204.4L88.6%205.2L89.8%206.0L91.0%207.0L92.0%208.0L93.0%209.0L94.0%2010.2L94.8%2011.4L95.6%2012.7L96.3%2014.1L97.0%2015.7L97.5%2017.3L98.1%2019.1L98.5%2021.0L98.9%2023.1L99.2%2025.4L99.5%2027.9L99.7%2030.8L99.9%2034.3L100.0%2038.9L100.0%2050.0L100.0%2061.1L99.9%2065.7L99.7%2069.2L99.5%2072.1L99.2%2074.6L98.9%2076.9L98.5%2079.0L98.1%2080.9L97.5%2082.7L97.0%2084.3L96.3%2085.9L95.6%2087.3L94.8%2088.6L94.0%2089.8L93.0%2091.0L92.0%2092.0L91.0%2093.0L89.8%2094.0L88.6%2094.8L87.3%2095.6L85.9%2096.3L84.3%2097.0L82.7%2097.5L80.9%2098.1L79.0%2098.5L76.9%2098.9L74.6%2099.2L72.1%2099.5L69.2%2099.7L65.7%2099.9L61.1%20100.0L50.0%20100.0L38.9%20100.0L34.3%2099.9L30.8%2099.7L27.9%2099.5L25.4%2099.2L23.1%2098.9L21.0%2098.5L19.1%2098.1L17.3%2097.5L15.7%2097.0L14.1%2096.3L12.7%2095.6L11.4%2094.8L10.2%2094.0L9.0%2093.0L8.0%2092.0L7.0%2091.0L6.0%2089.8L5.2%2088.6L4.4%2087.3L3.7%2085.9L3.0%2084.3L2.5%2082.7L1.9%2080.9L1.5%2079.0L1.1%2076.9L0.8%2074.6L0.5%2072.1L0.3%2069.2L0.1%2065.7L0.0%2061.1L0.0%2050.0L0.0%2038.9L0.1%2034.3L0.3%2030.8L0.5%2027.9L0.8%2025.4L1.1%2023.1L1.5%2021.0L1.9%2019.1L2.5%2017.3L3.0%2015.7L3.7%2014.1L4.4%2012.7L5.2%2011.4L6.0%2010.2L7.0%209.0L8.0%208.0L9.0%207.0L10.2%206.0L11.4%205.2L12.7%204.4L14.1%203.7L15.7%203.0L17.3%202.5L19.1%201.9L21.0%201.5L23.1%201.1L25.4%200.8L27.9%200.5L30.8%200.3L34.3%200.1L38.9%200.0Z%27%2F%3E%3C%2Fsvg%3E");
 
     -webkit-mask-image: var(--squircle-mask);
@@ -195,3 +603,4 @@ button:focus {
         font-size: 1.25rem;
     }
 }
+*/
