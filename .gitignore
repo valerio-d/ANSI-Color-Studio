@@ -11,6 +11,10 @@ tests/scratch.py
 assets/BRLNSB.TTF
 assets/BRLNSR.TTF
 
+#other assets
+assets/background.mp4
+assets/background.webm
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
