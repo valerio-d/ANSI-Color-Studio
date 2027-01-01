@@ -25,17 +25,34 @@
   src: url("../assets/BRLNSR.TTF") format("truetype");
 }
 
-:root {
-    --burgundy: #3B1319;
-    --accent: #83323a;
-    --cream: #EFE7CA;
-    --creamVariation: #beb9a6;
-    --navy: #1F2A44;
-    --dark: #21242A;
-    --darker: #161110;
 
-    --background: #08090D;
+:root {
+    /* BRAND COLOURS */
+    --burgundy: #3B1319;
+    --accent: #83323A;
+    --accentHover: #9A4650;
+
+    /* TEXT */
+    --cream: #EFE7CA;
+    --creamVariation: #BEB9A6;
+
+    /* UI SURFACES */
+    --dark: #211B1E;
+    --darkElevated: #2A2226;
+    --darker: #100B14;
+
+    /* BORDERS */
+    --navy: #49353D;
+    --borderHover: #62434C;
+
+
+    --background: #100B14;
+
+    --radius-container: 24px;
+    --radius-input: 16px;
+    --radius-label: 12px;
 }
+
 
 
 /* ==== BASIC SETUP ==== */
@@ -69,20 +86,20 @@ body {
             transparent 78%
         ),
 
-        /* Navy ambient glow: right side */
+        /* Muted plum ambient glow: right side */
         radial-gradient(
             ellipse 70% 85% at 110% 100%,
-            rgba(31, 42, 68, 0.48) 0%,
-            rgba(31, 42, 68, 0.22) 50%,
+            rgba(73, 53, 61, 0.34) 0%,
+            rgba(73, 53, 61, 0.16) 50%,
             transparent 82%
         ),
 
         /* Main dark gradient */
         linear-gradient(
             110deg,
-            #100B10 0%,
-            #07070C 48%,
-            #0B101A 100%
+            #100B14 0%,
+            #08070A 48%,
+            #100B14 100%
         );
 
     background-repeat: no-repeat;
@@ -134,7 +151,7 @@ p {
     z-index: 2;
     display: grid;
     align-content: center;
-    background-color: #220b0e;
+    background-color: var(--burgundy);
     height: 23rem;
     min-width: 100%;
     overflow: hidden;
@@ -273,35 +290,109 @@ p {
     grid-column-start: 3;
 }
 
+/* == HEX and RGB INPUTS == */
+
 .hexInput {
     grid-column-start: 4;
     grid-row-start: 2;
+
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 6px;
+    gap: 12px;
+
     min-width: 0;
+
+    padding: 14px;
+
+    border: 1px solid var(--navy);
+    background-color: var(--dark);
+    border-radius: var(--radius-container);
 }
 
-.hexInput h4, .rgbInput h4 {
-    margin: 0;
-}
+.hexInput input,
+.rgbInput input,
+.inputText input { /* also includes the text input at the bottom*/
 
-.hexInput input, .rgbInput input {
     box-sizing: border-box;
-    width: 100%;
     min-width: 0;
+    height: 65%;
+
+    background-color: var(--darker);
+    color: var(--cream);
+
+    font-family: 'Open Sans', sans-serif;
+    font-weight: bold;
+    text-align: center;
+
+    border: 1px solid var(--navy);
+    border-radius: var(--radius-input);
+
+    padding: 0 16px;
+
+    outline: none;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
+
+.hexInput input,
+.rgbInput input {
+    width: 100%;
+}
+
+.inputText input {
+    width: 50%;
+    text-align: left;
+    font-size: 100%;
+}
+
+.hexInput input:focus,
+.rgbInput input:focus,
+.inputText input:focus {
+
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 3px rgba(230, 223, 199, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
 
 .rgbInput {
     grid-column-start: 4;
     grid-row-start: 3;
+
     display: grid;
     grid-template-columns: auto repeat(3, minmax(0, 1fr));
     align-items: center;
-    gap: 4px;
+
+    gap: 8px;
     min-width: 0;
 }
+
+.rgbInput h4 {
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 65%;
+    margin: 0;
+    padding: 0 10px;
+
+    border: 1px solid var(--navy);
+    background-color: var(--dark);
+
+    border-radius: var(--radius-label);
+
+    text-align: center;
+}
+
 
 .targetMode {
     display: grid;
@@ -317,8 +408,8 @@ p {
 }
 
 .radioButtons {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr);
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 
@@ -336,7 +427,7 @@ p {
 
     padding: 7px 13px;
 
-    background-color: var(--dark);
+    background-color: var(--darkElevated);
     border: 1px solid var(--navy);
     border-radius: 10px;
 
@@ -366,44 +457,27 @@ p {
     flex-shrink: 0;
 }
 
-.radioOption:has(input:checked){
-    background-color: var(--cream);
-    border-color: var(--creamVariation);
-    color: var(--navy);
-}
-
 .radioOption input:checked{
     border-color: var(--accent);
     background: var(--accent);
 }
 
 .radioButtons::before {
-    grid-column: 2;
-    grid-row: 1;
-    width: 1px;
-    height: 2rem;
-    background: currentColor;
-    content: "";
+    display: none;
+}
+
+.radioOption:hover, .checkboxOption:hover, #includePrint:hover {
+    background-color: #35272c;
+    border-color: var(--borderHover);
 }
 
 .targetRadioButtons,
 .modeRadioButtons {
     display: flex;
     align-items: center;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 4px;
     margin: 0;
-    white-space: nowrap;
-}
-
-.targetRadioButtons {
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.modeRadioButtons {
-    grid-column: 3;
-    grid-row: 1;
 }
 
 .textFormatting {
@@ -428,27 +502,25 @@ p {
     accent-color: var(--accent);
 }
 
-.checkboxOption {
+.checkboxOption{
     display: flex;
     align-items: center;
     gap: 8px;
 
     padding: 10px 16px;
 
-    background-color: var(--dark);
+    background-color: var(--darkElevated);
     border: 1px solid var(--navy);
     border-radius: 10px;
+
+    color: var(--cream);
 
     transition: background-color 0.2s ease,
                 border-color 0.2s ease;
 
 }
 
-/*.checkboxOption:has(input:checked) {
-    border-color: var(--creamVariation);
-}*/
-
-.checkboxOption input {
+.checkboxOption input, #includePrint{
     appearance: none;
     -webkit-appearance: none;
 
@@ -468,7 +540,7 @@ p {
                 border-color 0.2s ease;
 }
 
-.checkboxOption input:checked {
+.checkboxOption input:checked, #includePrint:checked {
     background-color: var(--accent);
     border-color: var(--accent);
 
@@ -478,8 +550,13 @@ p {
     background-repeat: no-repeat;
 }       
 
-.checkboxOption:has(input:focus-visible) {
+.checkboxOption:has(input:focus-visible), #includePrint:has(input:focus-visible) {
     outline: 1px solid var(--accent);
+}
+
+.radioOption:has(input:checked), .checkboxOption:has(input:checked), #includePrint:has(input:checked){
+    background-color: var(--darkElevated);
+    border-color: var(--accent);
 }
 
 
@@ -492,6 +569,52 @@ p {
 
     background: none;
     
+}
+
+.preview h2 {
+    font-weight: 500;
+    font-size: clamp(1rem, 6cqi, 2.5rem);
+    width: 100%;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: font-size 200ms ease;
+}
+
+.preview, .output {
+    container-type: inline-size;
+
+    min-width: 0;
+    height: 50%;
+    width: 75%;
+
+    padding: 14px;
+
+    border: 1px solid var(--navy);
+    background-color: var(--darker);
+    border-radius: var(--radius-container);
+
+    text-align: center;
+}
+
+.preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.output {
+    overflow: hidden;
+}
+
+.output pre {
+    margin: 0;
+    color: var(--cream);
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    transition: font-size 200ms ease;
 }
 
 

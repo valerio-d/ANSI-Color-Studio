@@ -56,13 +56,18 @@
 
                 <div class="hexInput">
                     <h4>HEX</h4>
-                    <input type="text">
-                    <button id="copy">Copy</button>
+                    <input type="text" placeholder="#83323a" value="#83323a" aria-label="Hex color">
+                    <button type="button" aria-label="Copy to clipboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
                 </div>
 
                 <div class="rgbInput">
                     <h4>RGB</h4>
-                    <input type="text"> <input type="text"> <input type="text">
+                    <input type="text" placeholder="131" value="131" aria-label="Red"> <input type="text" placeholder="50" value="50" aria-label="Green"> <input type="text" placeholder="58" value="58" aria-label="Blue">
                 </div>
 
             </div>
@@ -78,7 +83,7 @@
 
                     <form class="targetRadioButtons">
                         <label class="radioOption" for="foregroundRadio">
-                            <input type="radio" id="foregroundRadio" name="target" value="Foreground">
+                            <input type="radio" id="foregroundRadio" name="target" value="Foreground" checked>
                             <span>Foreground</span>
                         </label>
 
@@ -100,7 +105,7 @@
                         </label>
 
                         <label class="radioOption" for="RGBradio">
-                            <input type="radio" id="RGBradio" name="mode" value="RGB">
+                            <input type="radio" id="RGBradio" name="mode" value="RGB" checked>
                             <span>RGB</span>
                         </label>
                     </form>
@@ -148,7 +153,7 @@
 
                 <div class="inputText">
                     <h4>Input your Text</h4>
-                    <input type="text" placeholder="Hello, World!" name="textInput">
+                    <input type="text" placeholder="Hello, World!" name="textInput" value="Hello, World!" maxlength="3000">
                 </div>
                 
             </div>
@@ -157,10 +162,21 @@
 
         <div class="livePreview">
             <h3>Live Preview</h3>
+
+            <div class="preview">
+                <h2 id="previewText" aria-live="polite"></h2>
+            </div>
+
         </div>
 
         <div class="outputTab">
             <h3>Generated Python Code</h3>
+            <label><input id="includePrint" type="checkbox" checked> Include print()</label>
+
+            <div class="output">
+                <pre id="pythonOutput" aria-live="polite"></pre>
+            </div>
+
         </div>
 
     </div>
@@ -180,5 +196,6 @@
         </div>
 
     </div> -->
+    <script src="app.js"></script>
 </body>
 </html>
